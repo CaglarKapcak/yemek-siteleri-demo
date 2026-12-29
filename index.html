@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCAK — Odun Ateşi &amp; Çağdaş Anadolu Mutfağı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Custom Magnetic Cursor (Desktop) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Preloader Curtain -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-panel preloader-top"></div>
+    <div class="preloader-panel preloader-bottom"></div>
+    <div class="preloader-content">
+      <div class="preloader-flame">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="flame-path" d="M32 6C32 6 48 21 48 36C48 45.3888 40.8366 53 32 53C23.1634 53 16 45.3888 16 36C16 29.5 19.8 24.2 22.5 21C22.5 25.5 25.2 28.5 27.5 29.5C26 21 32 6 32 6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path class="flame-core" d="M32 28C32 28 39 34.5 39 41C39 45.1421 35.866 48.5 32 48.5C28.134 48.5 25 45.1421 25 41C25 34.5 32 28 32 28Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="preloader-wordmark">OCAK</div>
+      <div class="preloader-bar"><span id="preloaderFill"></span></div>
+      <div class="preloader-caption">Odun ateşi hazırlanıyor...</div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" data-magnetic>
+        <span class="brand-dot"></span>
+        <span class="brand-text">OCAK</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Ana Navigasyon">
+        <a href="#felsefe" class="nav-link">Felsefe</a>
+        <a href="#menu" class="nav-link">Menü</a>
+        <a href="#tadim" class="nav-link">Tadım Yolculuğu</a>
+        <a href="#iletisim" class="nav-link">İletişim</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="tray-btn" id="openTrayBtn" aria-label="Tadım listesini aç" data-magnetic>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="tray-label">Listem</span>
+          <span class="tray-count" id="trayCount">0</span>
+        </button>
+        <button class="btn btn-primary btn-sm" data-open-reservation data-magnetic>
+          Rezervasyon
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü aç">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#felsefe" class="mobile-nav-link">Felsefe</a>
+    <a href="#menu" class="mobile-nav-link">Menü</a>
+    <a href="#tadim" class="mobile-nav-link">Tadım Yolculuğu</a>
+    <a href="#iletisim" class="mobile-nav-link">İletişim</a>
+    <button class="btn btn-primary" data-open-reservation>Masa Ayırt</button>
+  </div>
+
+  <!-- Main -->
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <canvas id="emberCanvas" class="ember-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-smoke-layer smoke-1" aria-hidden="true"></div>
+      <div class="hero-smoke-layer smoke-2" aria-hidden="true"></div>
+      <div class="hero-glow-orb orb-1" aria-hidden="true"></div>
+      <div class="hero-glow-orb orb-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow hero-reveal">
+            <span class="ember-pulse"></span>
+            Karaköy, İstanbul &nbsp;•&nbsp; Odun Ateşi Mutfağı
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner">Ateşin <em>Hafızası</em>,</span></span>
+            <span class="line-mask"><span class="line-inner">Toprağın <em>Sabrı</em>,</span></span>
+            <span class="line-mask"><span class="line-inner">Sofranın <em>Ruhu</em>.</span></span>
+          </h1>
+
+          <p class="hero-desc hero-reveal">
+            Meşe odununun közünde ağır ağır pişen yerel malzemeler, 72 saatlik ekşi maya
+            ve Anadolu’nun dört bir yanından gelen üreticilerle çağdaş bir akşam sofrası.
+          </p>
+
+          <div class="hero-cta-row hero-reveal">
+            <a href="#menu" class="btn btn-primary" data-magnetic>
+              Menüyü Keşfet
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <button class="btn btn-ghost" data-open-reservation data-magnetic>
+              Masa Ayırt
+            </button>
+          </div>
+
+          <div class="hero-meta hero-reveal">
+            <div class="hero-meta-item">
+              <span class="meta-value">380°C</span>
+              <span class="meta-label">Taş Fırın Isısı</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="hero-meta-item">
+              <span class="meta-value">14</span>
+              <span class="meta-label">Yerel Üretici</span>
+            </div>
+            <div class="meta-divider"></div>
+            <div class="hero-meta-item">
+              <span class="meta-value">18:00 – 00:00</span>
+              <span class="meta-label">Her Gün Açık</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-ring-outer" aria-hidden="true"></div>
+          <div class="hero-ring-inner" aria-hidden="true"></div>
+
+          <div class="hero-3d-wrap" id="heroTiltCard">
+            <div class="hero-image-frame">
+              <img src="assets/hero-dish.jpg" alt="Odun ateşinde pişmiş kuzu, sumak, isli yoğurt ve nar glaze" class="hero-img ken-burns" />
+              <div class="hero-img-sheen"></div>
+              <div class="hero-specular" id="heroSpecular"></div>
+            </div>
+
+            <!-- Rotating circular stamp -->
+            <div class="rotating-stamp" data-scroll-rotate="0.35" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <defs>
+                  <path id="stampCircle" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+                </defs>
+                <text fill="currentColor" font-size="8.2" letter-spacing="2.1">
+                  <textPath href="#stampCircle" startOffset="2%">
+                    OCAK • ODUN ATEŞİ • KARAKÖY • 2026 •
+                  </textPath>
+                </text>
+              </svg>
+              <div class="stamp-center">✦</div>
+            </div>
+
+            <!-- Orbiting live pills -->
+            <div class="orbit-pill orbit-pill-1">🔥 380°C Taş Fırın</div>
+            <div class="orbit-pill orbit-pill-2">🌾 72 Saat Maya</div>
+
+            <!-- Floating signature card -->
+            <div class="floating-card">
+              <span class="floating-tag">Şefin İmzası</span>
+              <strong>Közde Kuzu Sırtı</strong>
+              <span class="floating-sub">İsli yoğurt, nar ekşisi glaze &amp; zahter</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#felsefe" class="scroll-indicator" aria-label="Aşağı kaydır">
+        <span class="scroll-line"><span></span></span>
+        <span class="scroll-text">Kaydır</span>
+      </a>
+    </section>
+
+    <!-- Dual-Direction Dynamic Marquee -->
+    <div class="marquee-stack" aria-hidden="true">
+      <div class="marquee-band marquee-tilt-a">
+        <div class="marquee-track track-left">
+          <span>ODUN ATEŞİ</span><i>✦</i>
+          <span>KÜLDE PATLICAN</span><i>✦</i>
+          <span>72 SAAT EKŞİ MAYA</span><i>✦</i>
+          <span>KARS GRAVYERİ</span><i>✦</i>
+          <span>NAR EKŞİSİ</span><i>✦</i>
+          <span>DAĞ KEKİĞİ &amp; SUMAK</span><i>✦</i>
+          <span>TAŞ FIRIN</span><i>✦</i>
+          <span>MEŞE KÖMÜRÜ</span><i>✦</i>
+          <span>ODUN ATEŞİ</span><i>✦</i>
+          <span>KÜLDE PATLICAN</span><i>✦</i>
+          <span>72 SAAT EKŞİ MAYA</span><i>✦</i>
+          <span>KARS GRAVYERİ</span><i>✦</i>
+          <span>NAR EKŞİSİ</span><i>✦</i>
+          <span>DAĞ KEKİĞİ &amp; SUMAK</span><i>✦</i>
+          <span>TAŞ FIRIN</span><i>✦</i>
+          <span>MEŞE KÖMÜRÜ</span><i>✦</i>
+        </div>
+      </div>
+      <div class="marquee-band marquee-accent marquee-tilt-b">
+        <div class="marquee-track track-right">
+          <span>KARAKÖY İSTANBUL</span><i>◆</i>
+          <span>ŞEFİN TADIM MASASI</span><i>◆</i>
+          <span>14 YEREL ÜRETİCİ</span><i>◆</i>
+          <span>380°C CANLI ALEV</span><i>◆</i>
+          <span>DOĞAL FERMANTASYON</span><i>◆</i>
+          <span>ANADOLU GASTRONOMİSİ</span><i>◆</i>
+          <span>KARAKÖY İSTANBUL</span><i>◆</i>
+          <span>ŞEFİN TADIM MASASI</span><i>◆</i>
+          <span>14 YEREL ÜRETİCİ</span><i>◆</i>
+          <span>380°C CANLI ALEV</span><i>◆</i>
+          <span>DOĞAL FERMANTASYON</span><i>◆</i>
+          <span>ANADOLU GASTRONOMİSİ</span><i>◆</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll-Scrubbed Expanding Showcase -->
+    <section class="cinema-section" aria-label="Canlı Odun Ateşi Görseli">
+      <div class="cinema-frame" id="cinemaFrame">
+        <img src="assets/flatbread.jpg" alt="Taş fırından çıkan taze ekşi mayalı lavaş" class="cinema-img" />
+        <div class="cinema-overlay"></div>
+        <div class="cinema-caption">
+          <span class="cinema-eyebrow">Her Sabah 07:00</span>
+          <h2>Meşe odunu tutuşur, <em>ritüel başlar</em>.</h2>
+        </div>
+        <div class="cinema-spin-seal" data-scroll-rotate="-0.45">✦</div>
+      </div>
+    </section>
+
+    <!-- Philosophy / Scroll Chapters -->
+    <section class="section philosophy" id="felsefe">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-eyebrow">Felsefemiz</span>
+          <h2 class="section-title">Üç temel unsur, <em>binlerce yıllık</em> bir ritüel.</h2>
+        </div>
+
+        <div class="philosophy-grid">
+          <div class="philosophy-sticky">
+            <div class="sticky-visual">
+              <img src="assets/flatbread.jpg" alt="Taş fırından çıkan ekşi mayalı lavaş ve kaymak" class="story-img active" data-story-img="0" />
+              <img src="assets/eggplant.jpg" alt="Közlenmiş patlıcan, nar ekşisi ve çam fıstığı" class="story-img" data-story-img="1" />
+              <img src="assets/dessert.jpg" alt="Karamelize fıstıklı baklava tart ve yanık ballı dondurma" class="story-img" data-story-img="2" />
+              <div class="sticky-caption">
+                <span id="storyCaptionNum">01</span>
+                <span id="storyCaptionTitle">Meşe Kömürünün Dili</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="philosophy-chapters">
+            <article class="chapter-card active" data-story-step="0">
+              <span class="chapter-num">01</span>
+              <h3>Ateş &amp; <em>Köz</em></h3>
+              <p>
+                Mutfağımızda elektrikli ısıtıcı yok. Her sabah 07:00’de meşe odunları
+                yakılır, öğleden sonraya kadar ağır ağır kor hâline gelir. Her tabak,
+                alevle kurulan bu sessiz diyaloğun izini taşır.
+              </p>
+              <div class="chapter-tags">
+                <span>Meşe Odunu</span>
+                <span>Taş Fırın</span>
+                <span>Doğal İs</span>
+              </div>
+            </article>
+
+            <article class="chapter-card" data-story-step="1">
+              <span class="chapter-num">02</span>
+              <h3>Toprak &amp; <em>Mevsim</em></h3>
+              <p>
+                Kars’tan yayla tereyağı, Antakya’dan soğuk sıkım nar ekşisi, Ege’den
+                yabani otlar ve Konya’dan ata tohumu buğday. Menümüz takvime değil,
+                tarladan gelen en taze sese göre değişir.
+              </p>
+              <div class="chapter-tags">
+                <span>14 Yerel Üretici</span>
+                <span>Ata Tohumu</span>
+                <span>Sıfır Atık</span>
+              </div>
+            </article>
+
+            <article class="chapter-card" data-story-step="2">
+              <span class="chapter-num">03</span>
+              <h3>Zaman &amp; <em>Sabır</em></h3>
+              <p>
+                Ekşi mayamız 72 saat soğukta dinlenir, etlerimiz kendi suyunda ve
+                kemik özünde bekler. Hızın egemen olduğu bir şehirde, iyi yemeğin
+                tek sırrının beklemek olduğuna inanıyoruz.
+              </p>
+              <div class="chapter-tags">
+                <span>72 Saat Fermantasyon</span>
+                <span>Ağır Pişirme</span>
+                <span>El Yapımı Seramik</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Animated Metrics -->
+        <div class="metrics-row reveal-up">
+          <div class="metric-box">
+            <div class="metric-num"><span data-counter="72">0</span><small>saat</small></div>
+            <div class="metric-label">Ekşi Maya Fermantasyonu</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num"><span data-counter="380">0</span><small>°C</small></div>
+            <div class="metric-label">Canlı Taş Fırın Sıcaklığı</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num"><span data-counter="14">0</span><small>+</small></div>
+            <div class="metric-label">Anadolu’dan Seçkin Üretici</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-num"><span data-counter="4">0</span><small>mevsim</small></div>
+            <div class="metric-label">Tamamen Değişen Tadım Menüsü</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Menu Section -->
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="menu-top reveal-up">
+          <div>
+            <span class="section-eyebrow">Mevsimsel Seçki</span>
+            <h2 class="section-title">Ateşten <em>Sofraya</em></h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Menü kategorileri">
+            <div class="tab-indicator" id="tabIndicator" aria-hidden="true"></div>
+            <button class="filter-tab active" data-filter="all" role="tab">Tümü</button>
+            <button class="filter-tab" data-filter="baslangic" role="tab">Başlangıçlar</button>
+            <button class="filter-tab" data-filter="firin" role="tab">Fırından</button>
+            <button class="filter-tab" data-filter="ates" role="tab">Odun Ateşi</button>
+            <button class="filter-tab" data-filter="tatli" role="tab">Tatlılar</button>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- Rendered by JS for smooth filtering & animations -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Tasting Journey -->
+    <section class="section tasting-section" id="tadim">
+      <div class="container">
+        <div class="section-header center reveal-up">
+          <span class="section-eyebrow">Şefin Masası</span>
+          <h2 class="section-title">Beş Perdelik <em>Tadım Yolculuğu</em></h2>
+          <p class="section-subtitle">
+            Akşamınızı odun ateşinin ritmine bırakın. Her aşama özenle eşleştirilmiş
+            doğal fermante içecekler veya Anadolu bağlarından seçkilerle sunulur.
+          </p>
+        </div>
+
+        <div class="tasting-panel reveal-up">
+          <div class="tasting-autoplay-bar"><span id="courseProgress"></span></div>
+          <div class="course-nav" role="tablist" aria-label="Tadım aşamaları">
+            <button class="course-btn active" data-course="0">
+              <span class="course-idx">I</span>
+              <span class="course-name">Köz Başlangıcı</span>
+            </button>
+            <button class="course-btn" data-course="1">
+              <span class="course-idx">II</span>
+              <span class="course-name">Taş Fırın</span>
+            </button>
+            <button class="course-btn" data-course="2">
+              <span class="course-idx">III</span>
+              <span class="course-name">Toprak &amp; İs</span>
+            </button>
+            <button class="course-btn" data-course="3">
+              <span class="course-idx">IV</span>
+              <span class="course-name">Ana Alev</span>
+            </button>
+            <button class="course-btn" data-course="4">
+              <span class="course-idx">V</span>
+              <span class="course-name">Karamel &amp; Bal</span>
+            </button>
+          </div>
+
+          <div class="course-display" id="courseDisplay">
+            <div class="course-media">
+              <img id="courseImg" src="assets/flatbread.jpg" alt="Tadım tabağı" />
+              <div class="course-badge" id="courseBadge">1. Perde</div>
+            </div>
+            <div class="course-info">
+              <span class="course-eyebrow" id="courseSubtitle">Isıtma &amp; Karşılama</span>
+              <h3 id="courseTitle">Közlenmiş Sarımsaklı Lavaş &amp; Çırpılmış Kaymak</h3>
+              <p id="courseDesc">
+                Taş fırından henüz çıkmış kabarmış ekşi mayalı lavaş, dağ kekiği ile
+                demlenmiş zeytinyağı ve manda kaymağıyla servis edilir.
+              </p>
+              <div class="pairing-box">
+                <span class="pairing-label">Eşleşme Önerisi</span>
+                <strong id="coursePairing">Fermente Koruk &amp; Adaçayı İnfüzyonu</strong>
+              </div>
+              <div class="tasting-footer">
+                <div>
+                  <span class="tasting-price">₺2.450</span>
+                  <span class="tasting-unit">kişi başı • 5 aşama</span>
+                </div>
+                <button class="btn btn-primary btn-sm" data-open-reservation data-magnetic>
+                  Tadım Masası Ayırt
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atmospheric Quote Banner -->
+    <section class="quote-band">
+      <div class="quote-bg" style="background-image: url('assets/hero-dish.jpg')" data-parallax="0.12"></div>
+      <div class="quote-overlay"></div>
+      <div class="container quote-content reveal-up">
+        <span class="quote-mark">“</span>
+        <blockquote>
+          Ateş acele etmez. Koku önce damağa değil, <em>hafızaya</em> dokunur.
+        </blockquote>
+        <cite>Şef Kerem Aydın &nbsp;—&nbsp; Ocak Kurucu Şefi</cite>
+      </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer class="site-footer" id="iletisim">
+      <div class="container">
+        <div class="footer-grid reveal-up">
+          <div class="footer-col footer-brand-col">
+            <a href="#top" class="brand brand-lg">
+              <span class="brand-dot"></span>
+              <span class="brand-text">OCAK</span>
+            </a>
+            <p class="footer-desc">
+              Odun ateşi, yerel toprak ve çağdaş Anadolu sofrası.
+              Karaköy’ün taş sokaklarında, her akşam 18:00’den itibaren.
+            </p>
+            <button class="btn btn-primary" data-open-reservation data-magnetic>
+              Hemen Rezervasyon Yap
+            </button>
+          </div>
+
+          <div class="footer-col">
+            <h4>Ziyaret</h4>
+            <p>Kemankeş Karamustafa Paşa Mah.<br/>Mumhane Cad. No: 42/A<br/>Beyoğlu / İstanbul</p>
+            <a href="tel:+902125550194" class="footer-link">+90 (212) 555 01 94</a>
+          </div>
+
+          <div class="footer-col">
+            <h4>Saatler</h4>
+            <ul class="hours-list">
+              <li><span>Salı – Perşembe</span><span>18:00 – 23:30</span></li>
+              <li><span>Cuma – Pazar</span><span>17:30 – 00:30</span></li>
+              <li><span>Pazartesi</span><span>Hazırlık &amp; Dinlenme</span></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Ateşten Haberler</h4>
+            <p>Yeni mevsim menüleri ve özel şef akşamları için katılın.</p>
+            <form class="newsletter-form" id="newsletterForm">
+              <input type="email" placeholder="E-posta adresiniz" required aria-label="E-posta adresiniz" />
+              <button type="submit" aria-label="Abone ol">→</button>
+            </form>
+            <div class="newsletter-msg" id="newsletterMsg"></div>
+          </div>
+        </div>
+
+        <div class="footer-watermark" aria-hidden="true">OCAK</div>
+
+        <div class="footer-bottom">
+          <span>© 2026 OCAK İstanbul. Tüm hakları saklıdır.</span>
+          <div class="footer-socials">
+            <a href="#top">Instagram</a>
+            <a href="#top">Konum</a>
+            <a href="#menu">Menü</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Dish Detail Modal -->
+  <div class="modal-backdrop" id="dishModal" aria-hidden="true">
+    <div class="modal-card dish-modal-card" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+      <button class="modal-close" data-close-modal="dishModal" aria-label="Kapat">×</button>
+      <div class="dish-modal-grid">
+        <div class="dish-modal-img-wrap">
+          <img id="dishModalImg" src="" alt="" />
+        </div>
+        <div class="dish-modal-body">
+          <span class="section-eyebrow" id="dishModalCat"></span>
+          <h3 id="dishModalTitle"></h3>
+          <p id="dishModalDesc"></p>
+          <div class="dish-modal-meta">
+            <div>
+              <span>Menşei</span>
+              <strong id="dishModalOrigin"></strong>
+            </div>
+            <div>
+              <span>Pişirme</span>
+              <strong id="dishModalFire"></strong>
+            </div>
+          </div>
+          <div class="dish-modal-footer">
+            <span class="dish-modal-price" id="dishModalPrice"></span>
+            <button class="btn btn-primary" id="dishModalAddBtn">Tadım Listesine Ekle</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tasting Tray Drawer -->
+  <div class="drawer-backdrop" id="trayDrawer" aria-hidden="true">
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Tadım Listesi">
+      <div class="drawer-header">
+        <div>
+          <span class="section-eyebrow">Seçimleriniz</span>
+          <h3>Tadım Listeniz</h3>
+        </div>
+        <button class="modal-close static" id="closeTrayBtn" aria-label="Kapat">×</button>
+      </div>
+      <div class="drawer-body" id="trayBody"></div>
+      <div class="drawer-footer">
+        <div class="tray-total-row">
+          <span>Tahmini Toplam</span>
+          <strong id="trayTotal">₺0</strong>
+        </div>
+        <button class="btn btn-primary w-full" id="trayReserveBtn">
+          Bu Seçimle Masa Ayırt
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Reservation Modal -->
+  <div class="modal-backdrop" id="reservationModal" aria-hidden="true">
+    <div class="modal-card res-modal-card" role="dialog" aria-modal="true" aria-labelledby="resTitle">
+      <button class="modal-close" data-close-modal="reservationModal" aria-label="Kapat">×</button>
+
+      <div id="resFormWrap">
+        <span class="section-eyebrow">Rezervasyon</span>
+        <h3 id="resTitle">Ateşin başında <em>yeriniz hazır</em>.</h3>
+
+        <form id="reservationForm" class="res-form">
+          <div class="form-row">
+            <label>Kişi Sayısı</label>
+            <div class="pill-group" id="guestPills">
+              <button type="button" class="pill" data-val="2">2</button>
+              <button type="button" class="pill active" data-val="4">4</button>
+              <button type="button" class="pill" data-val="6">6</button>
+              <button type="button" class="pill" data-val="8">8+</button>
+            </div>
+          </div>
+
+          <div class="form-two-col">
+            <div class="form-row">
+              <label for="resDate">Tarih</label>
+              <input type="date" id="resDate" required />
+            </div>
+            <div class="form-row">
+              <label>Oturma Alanı</label>
+              <select id="resArea">
+                <option value="Ocakbaşı Bar">Ocakbaşı Bar (Ateş Önü)</option>
+                <option value="Ana Salon">Ana Salon</option>
+                <option value="Taş Avlu">Taş Avlu</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Saat Seçimi</label>
+            <div class="pill-group time-pills" id="timePills">
+              <button type="button" class="pill" data-val="18:30">18:30</button>
+              <button type="button" class="pill active" data-val="19:30">19:30</button>
+              <button type="button" class="pill" data-val="20:30">20:30</button>
+              <button type="button" class="pill" data-val="21:30">21:30</button>
+            </div>
+          </div>
+
+          <div class="form-two-col">
+            <div class="form-row">
+              <label for="resName">Ad Soyad</label>
+              <input type="text" id="resName" placeholder="Örn. Deniz Yılmaz" required />
+            </div>
+            <div class="form-row">
+              <label for="resPhone">Telefon</label>
+              <input type="tel" id="resPhone" placeholder="05XX XXX XX XX" required />
+            </div>
+          </div>
+
+          <div class="res-note-preview" id="resNotePreview" hidden></div>
+
+          <button type="submit" class="btn btn-primary w-full">
+            Rezervasyonu Onayla
+          </button>
+        </form>
+      </div>
+
+      <div id="resSuccessWrap" class="res-success" hidden>
+        <div class="success-ring">✓</div>
+        <span class="section-eyebrow">Onaylandı</span>
+        <h3>Sofranız <em>hazırlanıyor</em></h3>
+        <p id="resSuccessText"></p>
+        <div class="res-code" id="resCode">OCAK-4821</div>
+        <button class="btn btn-ghost" data-close-modal="reservationModal">Harika, Teşekkürler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Scroll-to-Top with Live Progress Ring -->
+  <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Yukarı çık">
+    <svg viewBox="0 0 48 48">
+      <circle class="ring-bg" cx="24" cy="24" r="20" />
+      <circle class="ring-fill" id="scrollTopRing" cx="24" cy="24" r="20" />
+    </svg>
+    <span>↑</span>
+  </button>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
