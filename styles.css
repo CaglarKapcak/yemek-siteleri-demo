@@ -1570,7 +1570,7 @@ body.is-ready .hero-visual {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding-top: 24px;
+  padding: 24px 72px 0 0;
   border-top: 1px solid var(--border-subtle);
   font-size: 0.8rem;
   color: var(--text-muted);
@@ -2341,4 +2341,212 @@ body.is-ready .hero-visual {
   .hero-ring-outer, .hero-ring-inner { display: none; }
   .cinema-frame { width: 92%; height: 320px; border-radius: 24px; }
   .cinema-caption { left: 24px; bottom: 24px; }
+}
+
+/* ==========================================================================
+   MICHELIN-GRADE LUXURY EDITORIAL POLISH LAYER
+   Calm Architecture, Film Grain, Crisp Hairlines & Refined Motion
+   ========================================================================== */
+
+:root {
+  --bg-obsidian: #0b0908;
+  --bg-surface: #120f0d;
+  --bg-elevated: #181411;
+  --text-cream: #f4eee4;
+  --accent-ember: #c96432;
+  --accent-ember-bright: #dd7745;
+  --accent-gold: #c9a15a;
+  --border-subtle: rgba(244, 238, 228, 0.1);
+}
+
+/* Tactile fine-dining film grain texture */
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: ocakGrain 1.1s steps(6) infinite;
+}
+
+@keyframes ocakGrain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 2%); }
+  50% { transform: translate(2%, -2%); }
+  75% { transform: translate(-1%, -2%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Calm architectural hero vignette */
+.hero {
+  padding: 118px 0 74px;
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 74% 48%, rgba(201, 100, 50, 0.09) 0%, transparent 48%),
+              linear-gradient(180deg, rgba(11, 9, 8, 0.35) 0%, transparent 25%, rgba(11, 9, 8, 0.7) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-3d-wrap {
+  animation: none !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 440px;
+}
+
+.hero-image-frame {
+  border-radius: 220px 220px 18px 18px;
+  border: 1px solid rgba(201, 161, 90, 0.28);
+  padding: 8px;
+  background: rgba(244, 238, 228, 0.02);
+  box-shadow: 0 38px 80px -24px rgba(0, 0, 0, 0.9);
+}
+
+.hero-image-frame .hero-img {
+  border-radius: 212px 212px 12px 12px;
+}
+
+.hero-plate-caption {
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: rgba(20, 16, 14, 0.85);
+  border: 1px solid rgba(244, 238, 228, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+}
+
+.hero-plate-caption .floating-tag {
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
+.hero-plate-caption strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--text-cream);
+}
+
+.hero-plate-caption .floating-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Whisper-thin single straight marquee ribbon */
+.marquee-refined {
+  background: #100d0b;
+  border-top: 1px solid rgba(244, 238, 228, 0.09);
+  border-bottom: 1px solid rgba(244, 238, 228, 0.09);
+  padding: 18px 0;
+}
+
+.marquee-refined .marquee-track span {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.18em;
+  color: rgba(244, 238, 228, 0.72);
+}
+
+.marquee-refined .marquee-track i {
+  color: var(--accent-gold);
+  opacity: 0.75;
+}
+
+/* Refined cinema band */
+.cinema-section {
+  padding: 84px 0 24px;
+}
+
+.cinema-frame {
+  border-color: rgba(201, 161, 90, 0.22);
+  border-radius: 28px;
+}
+
+/* Cleaner luxury rhythm on sections & cards */
+.section {
+  padding: 100px 0;
+}
+
+.section-header {
+  margin-bottom: 52px;
+}
+
+.chapter-card {
+  border-radius: 18px;
+  border: 1px solid rgba(244, 238, 228, 0.09);
+  border-left: 2px solid transparent;
+  background: rgba(18, 15, 13, 0.7);
+  padding: 32px;
+}
+
+.chapter-card.active, .chapter-card:hover {
+  border-left-color: var(--accent-gold);
+  border-color: rgba(201, 161, 90, 0.28);
+  background: #181411;
+  transform: translateX(4px);
+}
+
+.dish-card {
+  border-radius: 18px;
+  background: #110e0c;
+  border: 1px solid rgba(244, 238, 228, 0.09);
+}
+
+.dish-card:hover {
+  border-color: rgba(201, 161, 90, 0.36);
+}
+
+.tasting-panel {
+  border-radius: 22px;
+  border: 1px solid rgba(244, 238, 228, 0.12);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #c96432, #a84d22);
+  box-shadow: 0 10px 28px -12px rgba(201, 100, 50, 0.65);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #dd7745, #c96432);
+}
+
+.hero-title em, .section-title em {
+  background: linear-gradient(110deg, #c9a15a 0%, #f2d9a6 42%, #c96432 70%, #c9a15a 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Always ensure section headers reveal cleanly */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.75s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+
+section[id], footer[id] {
+  scroll-margin-top: 84px;
+}
+
+/* Subtle luxury idle cursor */
+.site-header.is-scrolled {
+  background: rgba(11, 9, 8, 0.86);
+  border-bottom-color: rgba(244, 238, 228, 0.09);
 }
