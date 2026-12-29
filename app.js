@@ -185,18 +185,19 @@ function initEmberCanvas() {
   resize();
   window.addEventListener('resize', resize);
 
-  const count = window.innerWidth < 720 ? 46 : 86;
+  // Subtle refined particle density (calm fine-dining ember glow)
+  const count = window.innerWidth < 720 ? 22 : 42;
   for (let i = 0; i < count; i++) {
     particles.push({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: Math.random() * 3.4 + 0.9,
-      vy: Math.random() * 1.35 + 0.45,
-      vx: (Math.random() - 0.5) * 0.65,
-      alpha: Math.random() * 0.78 + 0.22,
-      hue: Math.random() > 0.35 ? '255, 138, 72' : '255, 206, 120',
+      r: Math.random() * 2.1 + 0.6,
+      vy: Math.random() * 0.55 + 0.2,
+      vx: (Math.random() - 0.5) * 0.28,
+      alpha: Math.random() * 0.48 + 0.14,
+      hue: Math.random() > 0.4 ? '217, 130, 72' : '201, 161, 90',
       wobble: Math.random() * Math.PI * 2,
-      spark: Math.random() > 0.78
+      spark: Math.random() > 0.88
     });
   }
 
@@ -389,6 +390,15 @@ function initHero3DTilt() {
 // IntersectionObserver Reveals & Animated Counters
 // --------------------------------------------------------------------------
 function initReveals() {
+  const els = document.querySelectorAll('.reveal-up');
+  const check = () => {
+    els.forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight + 60) {
+        el.classList.add('is-visible');
+        el.querySelectorAll('[data-counter]').forEach(animateCounter);
+      }
+    });
+  };
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -397,9 +407,11 @@ function initReveals() {
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.18 });
+  }, { threshold: 0.04, rootMargin: '0px 0px 60px 0px' });
 
-  document.querySelectorAll('.reveal-up').forEach((el) => observer.observe(el));
+  els.forEach((el) => observer.observe(el));
+  window.addEventListener('scroll', check, { passive: true });
+  check();
 }
 
 function animateCounter(el) {
@@ -770,6 +782,15 @@ function initModalsAndBooking() {
     e.preventDefault();
     document.getElementById('newsletterMsg').textContent = 'Teşekkürler, ateşten ilk haber sizde olacak.';
     e.target.reset();
+  });
+
+  // Keyboard Escape closes modals & tasting drawer
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal('dishModal');
+      closeModal('reservationModal');
+      document.getElementById('trayDrawer')?.classList.remove('open');
+    }
   });
 
   // Mobile Menu
