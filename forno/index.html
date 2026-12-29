@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORNO — 485°C Artisan Napoli Pizza &amp; Aperitivo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Editorial Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Live Scroll Progress Line -->
+  <div class="top-progress" id="topProgress" aria-hidden="true"></div>
+
+  <!-- Custom Morphing Cursor -->
+  <div class="cursor-badge" id="cursorBadge" aria-hidden="true"></div>
+
+  <!-- Confetti & Spark Trail Canvas -->
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Circular Oven-Door Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-oven-ring">
+        <span class="oven-temp" id="ovenTemp">24°C</span>
+        <span class="oven-label">Taş Fırın Isınıyor</span>
+      </div>
+      <div class="preloader-brand">FORNO</div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" data-magnetic>
+        <span class="brand-mark">F</span>
+        <span class="brand-name">FORNO</span>
+        <span class="brand-tag">485°C</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Menü">
+        <a href="#secici" class="nav-link" data-roll="Lezzet Çarkı"><span>Lezzet Çarkı</span></a>
+        <a href="#hamur" class="nav-link" data-roll="48 Saat Hamur"><span>48 Saat Hamur</span></a>
+        <a href="#menu" class="nav-link" data-roll="Menü"><span>Menü</span></a>
+        <a href="#iletisim" class="nav-link" data-roll="Şubeler"><span>Şubeler</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="openCartBtn" data-magnetic>
+          <span>Sepet</span>
+          <span class="cart-pill" id="cartCount">0</span>
+        </button>
+        <button class="btn btn-fire btn-sm" data-open-booking data-magnetic>Masa Ayırt</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =====================================================================
+         HERO: Giant Spinning Pizza Stage + Orbiting Ingredients + Kinetic Type
+         ===================================================================== -->
+    <section class="hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-blob blob-red" aria-hidden="true"></div>
+      <div class="hero-blob blob-gold" aria-hidden="true"></div>
+
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="hero-sticker reveal-spring">
+            <span class="sticker-dot"></span>
+            Taş Fırından <strong>90 Saniyede</strong> Masanızda
+          </div>
+
+          <h1 class="hero-title">
+            <span class="word-mask"><span>TAVADA</span></span>
+            <span class="word-mask"><span>DEĞİL,</span></span>
+            <span class="word-mask"><span class="accent-red"><em>485°C</em> TAŞ</span></span>
+            <span class="word-mask"><span class="accent-dark">FIRINDA.</span></span>
+          </h1>
+
+          <p class="hero-desc reveal-spring delay-2">
+            48 saat soğukta dinlenen ekşi mayalı hamur, İtalyan San Marzano domatesi
+            ve leopar benekli çıtır kenarlar. Sadece pizza değil, canlı bir şölen.
+          </p>
+
+          <div class="hero-ctas reveal-spring delay-3">
+            <a href="#secici" class="btn btn-fire" data-magnetic>
+              Lezzet Çarkını Döndür
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+            </a>
+            <button class="btn btn-outline" data-open-booking data-magnetic>
+              Hemen Rezervasyon
+            </button>
+          </div>
+
+          <div class="hero-stats reveal-spring delay-4">
+            <div class="stat-pill">
+              <strong>48 Saat</strong>
+              <span>Doğal Maya</span>
+            </div>
+            <div class="stat-pill">
+              <strong>90 sn</strong>
+              <span>Pişirme Süresi</span>
+            </div>
+            <div class="stat-pill">
+              <strong>4.9 ★</strong>
+              <span>3.400+ Yorum</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Giant Interactive Spinning Pizza Showcase -->
+        <div class="hero-stage" id="heroStage">
+          <div class="stage-ring stage-ring-1" aria-hidden="true"></div>
+          <div class="stage-ring stage-ring-2" aria-hidden="true"></div>
+
+          <!-- Rotating Circular Stamp -->
+          <div class="hero-stamp" data-scroll-rotate="0.35" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <path id="fornoStamp" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+              </defs>
+              <text fill="currentColor" font-size="8.6" font-weight="700" letter-spacing="2.2">
+                <textPath href="#fornoStamp" startOffset="2%">
+                  FORNO • NAPOLİ • 485°C • TAZE •
+                </textPath>
+              </text>
+            </svg>
+            <span>🔥</span>
+          </div>
+
+          <div class="pizza-tilt-box" id="heroPizzaTilt">
+            <div class="pizza-shadow" aria-hidden="true"></div>
+            <img src="assets/margherita.jpg" alt="485°C taş fırından çıkan Margherita pizza" class="hero-pizza-img" id="heroPizzaImg" />
+          </div>
+
+          <!-- Structured Ingredient Bar (Dynamic per pizza, zero overlap!) -->
+          <div class="hero-ingredient-bar" aria-label="Seçili pizza malzemeleri">
+            <span class="float-badge" id="heroBadge1">🌿 Taze Fesleğen</span>
+            <span class="float-badge" id="heroBadge2">🍅 San Marzano DOP</span>
+            <span class="float-badge" id="heroBadge3">🧀 Bufala Mozzarella</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual Velocity Marquee Ribbons -->
+    <div class="ribbon-wrap" aria-hidden="true">
+      <div class="ribbon ribbon-red">
+        <div class="ribbon-track" id="ribbonTrackA">
+          <span>485°C TAŞ FIRIN</span><i>✦</i>
+          <span>90 SANİYEDE PİŞİM</span><i>✦</i>
+          <span>48 SAAT EKŞİ MAYA</span><i>✦</i>
+          <span>SAN MARZANO DOP</span><i>✦</i>
+          <span>SICAK TESLİMAT</span><i>✦</i>
+          <span>485°C TAŞ FIRIN</span><i>✦</i>
+          <span>90 SANİYEDE PİŞİM</span><i>✦</i>
+          <span>48 SAAT EKŞİ MAYA</span><i>✦</i>
+          <span>SAN MARZANO DOP</span><i>✦</i>
+          <span>SICAK TESLİMAT</span><i>✦</i>
+        </div>
+      </div>
+      <div class="ribbon ribbon-dark">
+        <div class="ribbon-track reverse" id="ribbonTrackB">
+          <span>MARGHERITA DOP</span><i>●</i>
+          <span>DIAVOLA FUOCO</span><i>●</i>
+          <span>TARTUFO NERO</span><i>●</i>
+          <span>BURRATA VERDE</span><i>●</i>
+          <span>APERITIVO BAR</span><i>●</i>
+          <span>MARGHERITA DOP</span><i>●</i>
+          <span>DIAVOLA FUOCO</span><i>●</i>
+          <span>TARTUFO NERO</span><i>●</i>
+          <span>BURRATA VERDE</span><i>●</i>
+          <span>APERITIVO BAR</span><i>●</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         SIGNATURE INTERACTIVE FLAVOR WHEEL (The Showstopper Section!)
+         ===================================================================== -->
+    <section class="wheel-section" id="secici">
+      <div class="container">
+        <div class="section-head center reveal-up">
+          <span class="eyebrow">İmza Lezzetler</span>
+          <h2>Bir tıkla <em>fırından çevir</em>.</h2>
+          <p>Pizza seçtiğinizde tabak gerçekten dönerek değişir. Tüm özellikleri ve anlık sepet eklemesini deneyin.</p>
+        </div>
+
+        <div class="wheel-stage reveal-up">
+          <!-- Left: Rotating Platter -->
+          <div class="platter-col">
+            <div class="platter-orbit-ring" aria-hidden="true"></div>
+            <div class="platter-spin-wrap" id="platterSpinWrap" data-cursor="DEĞİŞTİR">
+              <img id="wheelPizzaImg" src="assets/margherita.jpg" alt="Seçili Pizza" class="wheel-pizza-img" />
+            </div>
+            <div class="platter-index-tag" id="wheelTag">01 / 04</div>
+          </div>
+
+          <!-- Right: Animated Details & Controls -->
+          <div class="wheel-info">
+            <div class="wheel-tabs" role="tablist" aria-label="Pizza seçici">
+              <button class="wheel-tab active" data-pizza="0">Margherita DOP</button>
+              <button class="wheel-tab" data-pizza="1">Diavola Fuoco</button>
+              <button class="wheel-tab" data-pizza="2">Tartufo Nero</button>
+              <button class="wheel-tab" data-pizza="3">Burrata Verde</button>
+            </div>
+
+            <div class="wheel-copy" id="wheelCopy">
+              <div class="wheel-badge" id="wheelBadge">Klasik İmza</div>
+              <h3 id="wheelTitle">Margherita DOP</h3>
+              <p id="wheelDesc">
+                San Marzano domates sosu, taze manda sütü mozzarella, sızma zeytinyağı ve fırından çıktıktan sonra eklenen taze fesleğen.
+              </p>
+
+              <!-- Animated Taste Meters -->
+              <div class="taste-meters">
+                <div class="meter-row">
+                  <span>Çıtırlık</span>
+                  <div class="meter-bar"><i id="meterCrisp" style="width: 92%"></i></div>
+                </div>
+                <div class="meter-row">
+                  <span>Acılık</span>
+                  <div class="meter-bar"><i id="meterHeat" style="width: 15%"></i></div>
+                </div>
+                <div class="meter-row">
+                  <span>Kremamsılık</span>
+                  <div class="meter-bar"><i id="meterCream" style="width: 78%"></i></div>
+                </div>
+              </div>
+
+              <div class="wheel-action-row">
+                <div class="wheel-price-box">
+                  <span class="price-label">Tek Boy • 32 cm</span>
+                  <strong id="wheelPrice">₺360</strong>
+                </div>
+                <button class="btn btn-fire btn-lg" id="wheelAddBtn" data-magnetic>
+                  + Sepete Ekle
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PINNED SCROLLTRIGGER-STYLE STORYTELLING STAGE (Zero Dependency!)
+         ===================================================================== -->
+    <section class="pin-story-track" id="pinStoryTrack" aria-label="485 Derece Hikaye Sahnesi">
+      <div class="pin-story-stage" id="pinStoryStage">
+        <div class="pin-bg-word" id="pinBgWord" aria-hidden="true">HAMUR</div>
+
+        <div class="container pin-grid">
+          <div class="pin-copy">
+            <div class="pin-chapter-meta">
+              <span class="pin-step-pill" id="pinStepNum">01 / 03</span>
+              <span class="pin-step-label">Kaydırdıkça Keşfet</span>
+            </div>
+            <h2 class="pin-title" id="pinTitle">48 saatlik <em>sabır</em>.</h2>
+            <p class="pin-desc" id="pinDesc">
+              İnce öğütülmüş Tipo 00 un, doğal ekşi maya ve buz gibi soğuk fermantasyon.
+              Her hamur topu fırına girmeden önce iki gün dinlenir.
+            </p>
+            <div class="pin-progress-track">
+              <div class="pin-dot active" data-pin-idx="0"><span>01</span> Hamur</div>
+              <div class="pin-dot" data-pin-idx="1"><span>02</span> 485°C Ateş</div>
+              <div class="pin-dot" data-pin-idx="2"><span>03</span> Şölen</div>
+            </div>
+          </div>
+
+          <div class="pin-visual">
+            <div class="pin-plate-frame">
+              <img src="assets/margherita.jpg" alt="Hamur aşaması" class="pin-img active" data-pin-img="0" />
+              <img src="assets/diavola.jpg" alt="Ateş aşaması" class="pin-img" data-pin-img="1" />
+              <img src="assets/burrata.jpg" alt="Şölen aşaması" class="pin-img" data-pin-img="2" />
+            </div>
+            <div class="pin-temp-badge">
+              <strong id="pinTempVal">4°C</strong>
+              <span id="pinTempLbl">Soğuk Dinlenme</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pin-bottom-bar">
+          <span id="pinBarFill"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         DARK COLOR-CONTRAST STORY BAND (Scroll-Scrubbed Horizontal Strips)
+         ===================================================================== -->
+    <section class="craft-dark" id="hamur">
+      <div class="container">
+        <div class="craft-head reveal-up">
+          <span class="eyebrow light">Hamurumuzun Sırrı</span>
+          <h2>İyi pizza <em>acele</em> etmez.</h2>
+        </div>
+
+        <div class="craft-steps">
+          <article class="craft-card reveal-up">
+            <span class="craft-num">01</span>
+            <h3>Tipo 00 Un &amp; Su</h3>
+            <p>Napoli’den gelen yüksek proteinli ince öğütülmüş un, sadece kaynak suyu ve deniz tuzu ile yoğrulur.</p>
+          </article>
+          <article class="craft-card reveal-up delay-1">
+            <span class="craft-num">02</span>
+            <h3>48 Saat Fermantasyon</h3>
+            <p>Soğukta bekleyen hamur sindirimi kolay, hafif ve kabarcıklı bir doku kazanır. Mideyi asla yormaz.</p>
+          </article>
+          <article class="craft-card reveal-up delay-2">
+            <span class="craft-num">03</span>
+            <h3>485°C’de 90 Saniye</h3>
+            <p>Kubbeli taş fırının yoğun ısısında kenarlar saniyeler içinde kabarır, ortası sulu ve ipeksi kalır.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Continuous Auto-Scrolling Horizontal Photo Strips -->
+      <div class="scrub-gallery" aria-hidden="true">
+        <div class="scrub-row scrub-auto-left">
+          <img src="assets/margherita.jpg" alt="" />
+          <img src="assets/diavola.jpg" alt="" />
+          <img src="assets/tartufo.jpg" alt="" />
+          <img src="assets/burrata.jpg" alt="" />
+          <img src="assets/margherita.jpg" alt="" />
+          <img src="assets/diavola.jpg" alt="" />
+          <img src="assets/tartufo.jpg" alt="" />
+          <img src="assets/burrata.jpg" alt="" />
+        </div>
+        <div class="scrub-row scrub-auto-right">
+          <img src="assets/burrata.jpg" alt="" />
+          <img src="assets/tartufo.jpg" alt="" />
+          <img src="assets/diavola.jpg" alt="" />
+          <img src="assets/margherita.jpg" alt="" />
+          <img src="assets/burrata.jpg" alt="" />
+          <img src="assets/tartufo.jpg" alt="" />
+          <img src="assets/diavola.jpg" alt="" />
+          <img src="assets/margherita.jpg" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         QUICK ORDER MENU GRID (With Instant Add & Fly Animation)
+         ===================================================================== -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="menu-head reveal-up">
+          <div>
+            <span class="eyebrow">Hızlı Sipariş</span>
+            <h2>Fırından <em>Çıktığı Gibi</em>.</h2>
+          </div>
+          <div class="filter-pills" id="menuFilters">
+            <button class="f-pill active" data-cat="all">Tümü</button>
+            <button class="f-pill" data-cat="klasik">Klasikler</button>
+            <button class="f-pill" data-cat="acili">Acılı</button>
+            <button class="f-pill" data-cat="gurme">Gurme</button>
+          </div>
+        </div>
+
+        <div class="pizza-grid" id="pizzaGrid"></div>
+      </div>
+    </section>
+
+    <!-- Bold Conversion Banner -->
+    <section class="cta-banner">
+      <div class="container cta-inner reveal-up">
+        <div>
+          <span class="eyebrow light">Akşam İçin Yerini Ayır</span>
+          <h2>Sıcak fırının başında <em>buluşalım</em>.</h2>
+          <p>Hafta sonları doluluk %100’e ulaşıyor. Masanızı 15 saniyede ayırtın.</p>
+        </div>
+        <button class="btn btn-cream btn-lg" data-open-booking data-magnetic>
+          Şimdi Masa Ayırt →
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="iletisim">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand brand-lg">
+            <span class="brand-mark">F</span>
+            <span class="brand-name">FORNO</span>
+          </div>
+          <p class="footer-desc">
+            485°C taş fırında, 90 saniyede pişen gerçek Napoli pizzaları.
+            Moda • Nişantaşı • Karaköy
+          </p>
+        </div>
+        <div>
+          <h4>Şubeler</h4>
+          <p>Moda Cad. No: 74, Kadıköy<br/>Teşvikiye Mah. No: 29, Şişli<br/>Mumhane Cad. No: 18, Karaköy</p>
+        </div>
+        <div>
+          <h4>Çalışma Saatleri</h4>
+          <p>Her gün 11:30 – 23:30<br/>Cuma &amp; Cumartesi 00:30’a kadar</p>
+        </div>
+        <div>
+          <h4>Hızlı Erişim</h4>
+          <p><a href="#secici">Lezzet Çarkı</a><br/><a href="#menu">Sipariş Menüsü</a><br/><a href="#hamur">48 Saat Hamur</a></p>
+        </div>
+      </div>
+      <div class="footer-big-text" aria-hidden="true">FORNO</div>
+      <div class="footer-bottom">
+        <span>© 2026 FORNO İstanbul. Tüm hakları saklıdır.</span>
+        <span>485°C • %100 Ekşi Maya • Taze Malzeme</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div class="overlay" id="cartOverlay" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="Sipariş Sepeti">
+      <div class="drawer-head">
+        <div>
+          <span class="eyebrow">Siparişiniz</span>
+          <h3>Sepetim</h3>
+        </div>
+        <button class="close-btn" id="closeCartBtn" aria-label="Kapat">×</button>
+      </div>
+      <div class="prep-bar">
+        <span>🔥 Ortalama Teslimat: <strong>22–28 dk</strong></span>
+        <div class="prep-track"><i id="prepPulse"></i></div>
+      </div>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-foot">
+        <div class="total-row">
+          <span>Toplam</span>
+          <strong id="cartTotal">₺0</strong>
+        </div>
+        <button class="btn btn-fire w-full btn-lg" id="checkoutBtn">
+          Siparişi Tamamla 🎉
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="overlay center-overlay" id="bookingOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+      <button class="close-btn modal-x" id="closeBookingBtn" aria-label="Kapat">×</button>
+      <div id="bookingFormState">
+        <span class="eyebrow">Hızlı Rezervasyon</span>
+        <h3 id="bookingTitle">Masanız <em>ısınmaya</em> başlasın.</h3>
+        <form id="bookingForm" class="b-form">
+          <div class="b-two">
+            <label>Şube
+              <select id="bBranch">
+                <option>Moda / Kadıköy</option>
+                <option>Nişantaşı / Şişli</option>
+                <option>Karaköy / Beyoğlu</option>
+              </select>
+            </label>
+            <label>Kişi Sayısı
+              <select id="bGuests">
+                <option>2 Kişi</option>
+                <option selected>4 Kişi</option>
+                <option>6 Kişi</option>
+                <option>8+ Kişi</option>
+              </select>
+            </label>
+          </div>
+          <div class="b-two">
+            <label>Tarih<input type="date" id="bDate" required /></label>
+            <label>Saat
+              <select id="bTime">
+                <option>18:30</option>
+                <option selected>19:30</option>
+                <option>20:30</option>
+                <option>21:30</option>
+              </select>
+            </label>
+          </div>
+          <label>Ad Soyad<input type="text" id="bName" placeholder="Örn. Selin Kaya" required /></label>
+          <button type="submit" class="btn btn-fire w-full btn-lg">Rezervasyonu Onayla</button>
+        </form>
+      </div>
+      <div id="bookingDoneState" class="b-done" hidden>
+        <div class="b-check">✓</div>
+        <h3>Harika, <em>yeriniz ayrıldı!</em></h3>
+        <p id="bookingDoneText"></p>
+        <button class="btn btn-outline" id="bookingDoneClose">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
