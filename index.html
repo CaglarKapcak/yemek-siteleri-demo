@@ -10,6 +10,9 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Subtle Editorial Film Grain -->
+  <div class="film-grain" aria-hidden="true"></div>
+
   <!-- Scroll Progress Bar -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -84,10 +87,7 @@
     <section class="hero">
       <canvas id="emberCanvas" class="ember-canvas" aria-hidden="true"></canvas>
       <div class="hero-glow" aria-hidden="true"></div>
-      <div class="hero-smoke-layer smoke-1" aria-hidden="true"></div>
-      <div class="hero-smoke-layer smoke-2" aria-hidden="true"></div>
-      <div class="hero-glow-orb orb-1" aria-hidden="true"></div>
-      <div class="hero-glow-orb orb-2" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -136,37 +136,13 @@
         </div>
 
         <div class="hero-visual">
-          <div class="hero-ring-outer" aria-hidden="true"></div>
-          <div class="hero-ring-inner" aria-hidden="true"></div>
-
           <div class="hero-3d-wrap" id="heroTiltCard">
             <div class="hero-image-frame">
               <img src="assets/hero-dish.jpg" alt="Odun ateşinde pişmiş kuzu, sumak, isli yoğurt ve nar glaze" class="hero-img ken-burns" />
               <div class="hero-img-sheen"></div>
               <div class="hero-specular" id="heroSpecular"></div>
             </div>
-
-            <!-- Rotating circular stamp -->
-            <div class="rotating-stamp" data-scroll-rotate="0.35" aria-hidden="true">
-              <svg viewBox="0 0 120 120">
-                <defs>
-                  <path id="stampCircle" d="M 60,60 m -44,0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
-                </defs>
-                <text fill="currentColor" font-size="8.2" letter-spacing="2.1">
-                  <textPath href="#stampCircle" startOffset="2%">
-                    OCAK • ODUN ATEŞİ • KARAKÖY • 2026 •
-                  </textPath>
-                </text>
-              </svg>
-              <div class="stamp-center">✦</div>
-            </div>
-
-            <!-- Orbiting live pills -->
-            <div class="orbit-pill orbit-pill-1">🔥 380°C Taş Fırın</div>
-            <div class="orbit-pill orbit-pill-2">🌾 72 Saat Maya</div>
-
-            <!-- Floating signature card -->
-            <div class="floating-card">
+            <div class="hero-plate-caption">
               <span class="floating-tag">Şefin İmzası</span>
               <strong>Közde Kuzu Sırtı</strong>
               <span class="floating-sub">İsli yoğurt, nar ekşisi glaze &amp; zahter</span>
@@ -181,43 +157,25 @@
       </a>
     </section>
 
-    <!-- Dual-Direction Dynamic Marquee -->
-    <div class="marquee-stack" aria-hidden="true">
-      <div class="marquee-band marquee-tilt-a">
-        <div class="marquee-track track-left">
-          <span>ODUN ATEŞİ</span><i>✦</i>
-          <span>KÜLDE PATLICAN</span><i>✦</i>
-          <span>72 SAAT EKŞİ MAYA</span><i>✦</i>
-          <span>KARS GRAVYERİ</span><i>✦</i>
-          <span>NAR EKŞİSİ</span><i>✦</i>
-          <span>DAĞ KEKİĞİ &amp; SUMAK</span><i>✦</i>
-          <span>TAŞ FIRIN</span><i>✦</i>
-          <span>MEŞE KÖMÜRÜ</span><i>✦</i>
-          <span>ODUN ATEŞİ</span><i>✦</i>
-          <span>KÜLDE PATLICAN</span><i>✦</i>
-          <span>72 SAAT EKŞİ MAYA</span><i>✦</i>
-          <span>KARS GRAVYERİ</span><i>✦</i>
-          <span>NAR EKŞİSİ</span><i>✦</i>
-          <span>DAĞ KEKİĞİ &amp; SUMAK</span><i>✦</i>
-          <span>TAŞ FIRIN</span><i>✦</i>
-          <span>MEŞE KÖMÜRÜ</span><i>✦</i>
-        </div>
-      </div>
-      <div class="marquee-band marquee-accent marquee-tilt-b">
-        <div class="marquee-track track-right">
-          <span>KARAKÖY İSTANBUL</span><i>◆</i>
-          <span>ŞEFİN TADIM MASASI</span><i>◆</i>
-          <span>14 YEREL ÜRETİCİ</span><i>◆</i>
-          <span>380°C CANLI ALEV</span><i>◆</i>
-          <span>DOĞAL FERMANTASYON</span><i>◆</i>
-          <span>ANADOLU GASTRONOMİSİ</span><i>◆</i>
-          <span>KARAKÖY İSTANBUL</span><i>◆</i>
-          <span>ŞEFİN TADIM MASASI</span><i>◆</i>
-          <span>14 YEREL ÜRETİCİ</span><i>◆</i>
-          <span>380°C CANLI ALEV</span><i>◆</i>
-          <span>DOĞAL FERMANTASYON</span><i>◆</i>
-          <span>ANADOLU GASTRONOMİSİ</span><i>◆</i>
-        </div>
+    <!-- Single Refined Editorial Marquee Band -->
+    <div class="marquee-band marquee-refined" aria-hidden="true">
+      <div class="marquee-track track-left">
+        <span>ODUN ATEŞİ</span><i>✦</i>
+        <span>KÜLDE PATLICAN</span><i>✦</i>
+        <span>72 SAAT EKŞİ MAYA</span><i>✦</i>
+        <span>KARS GRAVYERİ</span><i>✦</i>
+        <span>NAR EKŞİSİ</span><i>✦</i>
+        <span>DAĞ KEKİĞİ &amp; SUMAK</span><i>✦</i>
+        <span>TAŞ FIRIN</span><i>✦</i>
+        <span>MEŞE KÖMÜRÜ</span><i>✦</i>
+        <span>ODUN ATEŞİ</span><i>✦</i>
+        <span>KÜLDE PATLICAN</span><i>✦</i>
+        <span>72 SAAT EKŞİ MAYA</span><i>✦</i>
+        <span>KARS GRAVYERİ</span><i>✦</i>
+        <span>NAR EKŞİSİ</span><i>✦</i>
+        <span>DAĞ KEKİĞİ &amp; SUMAK</span><i>✦</i>
+        <span>TAŞ FIRIN</span><i>✦</i>
+        <span>MEŞE KÖMÜRÜ</span><i>✦</i>
       </div>
     </div>
 
